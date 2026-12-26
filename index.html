@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BFF Best Fellowship Fund</title>
+<meta name="claude:search" content="BFF, Best Fellowship Fund: a clickable demo of a group savings (BC, bhishi, committee) app in English, Hindi and Marathi. Pick a language, enter as a sample member or the admin, ask for money, vote yes or no, mark payments and see the fund balance and history. Bold red ledger look with marigold buttons, made for phones. All members and amounts are samples.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600;700&display=swap">
+<style>
+/* Rebrand here: --brand, --brand2 and --accent */
+:root{color-scheme:light dark;--brand:#a81c2b;--brand2:#7d1020;--accent:#ffc62e;--on:#fff;--bg:light-dark(#fff,#1b0c0f);--soft:light-dark(#fbecec,#2c161a);--ink:light-dark(#2a0d12,#fbeeee);--mute:light-dark(#6f4b50,#d0abb0);--line:light-dark(#ecd2d4,#4b2a30);--yes:light-dark(#14663a,#7fdca6);--no:light-dark(#a81c2b,#ff9aa4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2",Mukta,sans-serif;line-height:1.15;margin:0}
+h2{font-size:25px}h3{font-size:20px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:46px;border:0;border-radius:10px;padding:8px 16px;font-weight:700;background:var(--soft)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pri{background:var(--accent);color:#2a0d12}.wide{width:100%}.txt{background:none;text-decoration:underline;padding-inline:6px}
+.wrap{max-width:860px;margin:auto;padding-inline:16px}.mute{color:var(--mute)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--brand2);color:var(--on);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;gap:8px;align-items:center;justify-content:space-between;padding-block:8px}
+.top b{font:700 20px/1.1 "Baloo 2",Mukta,sans-serif}
+.langs{display:flex;background:#0003;border-radius:10px;padding:3px}
+.langs button{background:none;color:#fff;padding:4px 10px;min-height:44px;min-width:46px;font-size:15px}.langs button[aria-pressed=true]{background:#fff;color:var(--brand2)}
+.hero{background:var(--brand);color:var(--on);position:relative}
+.hero::before,.hero::after{content:"";display:block;height:14px;border-bottom:3px dashed #ffffff70}
+.hero::after{border-bottom:0;border-top:3px dashed #ffffff70}
+.hero .wrap{padding-block:20px}
+.hero .big{font-size:clamp(46px,14vw,76px);font-weight:700}
+.bar{height:16px;border-radius:8px;background:#0004;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;background:var(--accent)}
+.start{min-height:100vh;min-height:100svh;background:var(--brand);color:#fff;display:grid;align-content:center;padding:28px 0}
+.start .wrap{width:100%;max-width:480px;display:grid;gap:14px}.start h1{font-size:42px}
+.start button{background:#fff;color:var(--brand2);min-height:62px;font-size:21px;text-align:start}.start .pri{background:var(--accent);color:#2a0d12}.start .txt{background:none;color:#fff;font-size:16px;min-height:44px;padding:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.two button{font-size:18px;min-height:56px}
+main{padding-bottom:100px}section{padding-block:22px 6px}
+.item{border-bottom:1px solid var(--line);padding:14px 0}
+.req{background:var(--soft);border-radius:14px;padding:16px;margin-top:12px;display:grid;gap:10px}
+.req .big{font-size:32px;font-weight:700}
+.tag{font-weight:700;font-size:15px}.yes{color:var(--yes)}.no{color:var(--no)}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:12px;border-radius:6px;background:var(--line)}.dots i.on{background:var(--yes)}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vote button{min-height:56px;font-size:19px;background:var(--bg);border:2px solid var(--line)}.vote [data-v="1"][aria-pressed=true]{background:#14663a;color:#fff;border-color:#14663a}.vote [data-v="0"][aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.nums b{display:block;font-size:20px}.nums span{font-size:14px;line-height:1.25;display:block}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .wrap{display:flex;padding-inline:4px}nav button{flex:1;background:none;border-radius:0;padding:8px 2px;font-size:15px;min-height:58px;border-top:4px solid transparent}nav button[aria-current=page]{color:var(--no);border-color:var(--brand)}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(440px,calc(100vw - 24px));padding:20px}dialog::backdrop{background:#0009}
+form{display:grid;gap:14px}label{display:grid;gap:4px;font-weight:600}input,select{width:100%;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
+#toast{position:fixed;left:16px;right:16px;bottom:76px;max-width:500px;margin:auto;background:#2a0d12;color:#fff;border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:9}#toast[hidden]{display:none}#toast button{background:none;color:var(--accent)}
+.note{font-size:15px;padding:10px 0}
+</style>
+<div id="app"><div class="start"><div class="wrap"><h1>BFF</h1><p>Loading…</p></div></div></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button" data-a="undo"></button></div>
+<script>
+{
+const T={
+app:['Best Fellowship Fund','बेस्ट फेलोशिप फंड','बेस्ट फेलोशिप फंड'],
+who:['Who are you?','आप कौन हैं?','तुम्ही कोण आहात?'],
+demo:['Demo with sample names and amounts. What you do here stays on your phone only, so try anything. In the live app, each person enters with their mobile number and PIN.','यह डेमो है, नाम और रकम नमूने हैं। आप जो करेंगे वह सिर्फ़ आपके फ़ोन पर रहेगा, इसलिए बेझिझक आज़माएँ। असली ऐप में हर कोई अपने मोबाइल नंबर और पिन से आएगा।','हा डेमो आहे, नावे आणि रकमा नमुना आहेत. तुम्ही जे कराल ते फक्त तुमच्या फोनवर राहील, त्यामुळे बिनधास्त वापरून पाहा. खऱ्या ॲपमध्ये प्रत्येकजण आपला मोबाईल नंबर आणि पिन वापरेल.'],
+admin:['Admin','एडमिन','ॲडमिन'],back:['Change language','भाषा बदलें','भाषा बदला'],
+change:['Switch person','व्यक्ति बदलें','व्यक्ती बदला'],
+home:['Home','होम','होम'],pay:['Payments','जमा','जमा'],reqs:['Requests','ज़रूरत','गरज'],mem:['Members','सदस्य','सदस्य'],hist:['History','हिसाब','हिशोब'],
+fund:['Money in the fund','फंड में कुल पैसा','फंडात एकूण पैसे'],
+col:['{a} of {b} received this month','इस महीने {b} में से {a} जमा','या महिन्यात {b} पैकी {a} जमा'],
+held:['{a} is approved and waiting to be given','{a} मंज़ूर है, देना बाकी है','{a} मंजूर आहे, देणे बाकी आहे'],
+hello:['Hello, {n}','नमस्ते, {n}','नमस्कार, {n}'],
+need:['I need money','मुझे पैसे चाहिए','मला पैसे हवे आहेत'],
+paidall:['Your payment for this month is received','आपका इस महीने का पैसा जमा है','तुमचे या महिन्याचे पैसे जमा आहेत'],
+due:['Your payment of {a} is pending this month','इस महीने आपका {a} बाकी है','या महिन्यात तुमचे {a} बाकी आहेत'],
+pend:['Pending this month','इस महीने बाकी','या महिन्यात बाकी'],none:['Everyone has paid','सबका पैसा जमा है','सर्वांचे पैसे जमा आहेत'],
+rem:['Copy WhatsApp reminder','WhatsApp रिमाइंडर कॉपी करें','WhatsApp रिमाइंडर कॉपी करा'],
+open:['Waiting for votes','वोट बाकी','मत बाकी'],noreq:['No requests right now','अभी कोई ज़रूरत नहीं है','सध्या कोणतीही मागणी नाही'],
+older:['Decided','फ़ैसला हो चुका','निर्णय झालेले'],
+rule:['One vote per person. {n} of the other {o} members must say yes.','एक व्यक्ति, एक वोट। बाकी {o} सदस्यों में से {n} की हाँ चाहिए।','एक व्यक्ती, एक मत. इतर {o} सदस्यांपैकी {n} जणांचा होकार हवा.'],
+votes:['{y} of {n} yes votes','{n} में से {y} हाँ मिले','{n} पैकी {y} होकार मिळाले'],
+yes:['Yes','हाँ','हो'],no:['No','नहीं','नाही'],
+ownreq:['This is your request, so others will vote','यह आपकी माँग है, वोट बाकी लोग देंगे','ही तुमची मागणी आहे, इतर जण मत देतील'],
+admv:['Members vote from their own login','सदस्य अपने लॉगिन से वोट देते हैं','सदस्य आपल्या लॉगिनमधून मत देतात'],
+cancel:['Cancel request','माँग रद्द करें','मागणी रद्द करा'],share:['Copy for WhatsApp','WhatsApp के लिए कॉपी','WhatsApp साठी कॉपी'],
+s_open:['Voting','वोटिंग जारी','मतदान सुरू'],s_wait:['Enough votes, waiting for money in the fund','वोट पूरे, फंड में पैसे का इंतज़ार','मते पूर्ण, फंडात पैसे येण्याची वाट'],s_approved:['Approved, not given yet','मंज़ूर, देना बाकी','मंजूर, देणे बाकी'],s_rejected:['Not approved','मंज़ूर नहीं हुआ','मंजूर नाही'],s_given:['Given','पैसे दे दिए','पैसे दिले'],s_cancel:['Cancelled','रद्द','रद्द'],
+give:['Mark as given','दे दिया','पैसे दिले'],
+owe:['{a} still to return','{a} लौटाना बाकी','{a} परत करणे बाकी'],done:['Fully returned','पूरा लौटा दिया','पूर्ण परत केले'],gifted:['No return needed','लौटाना ज़रूरी नहीं','परत करण्याची गरज नाही'],
+rep:['Add money returned','लौटाया पैसा जोड़ें','परत आलेले पैसे जोडा'],gift:['No return needed','लौटाना ज़रूरी नहीं','परत करण्याची गरज नाही'],
+amt:['Amount (₹)','रकम (₹)','रक्कम (₹)'],why:['What is it for?','किस काम के लिए?','कशासाठी?'],max:['Up to {a} is available','{a} तक मिल सकता है','{a} पर्यंत उपलब्ध'],
+term:['Return it in','कितने समय में लौटाएँगे?','किती काळात परत करणार?'],mo:['{n} months','{n} महीने','{n} महिने'],
+plan:['Returns {a} a month for {n} months','{n} महीने तक हर महीने {a} लौटाएँगे','{n} महिने दरमहा {a} परत करणार'],
+per:['{a} per month, plus the usual monthly payment','हर महीने {a}, साथ में हर महीने की जमा रकम','दरमहा {a}, सोबत नेहमीची मासिक रक्कम'],
+idue:['Instalment of {a} is due this month','इस महीने {a} की किस्त बाकी है','या महिन्यात {a} चा हप्ता बाकी आहे'],
+inst:['Instalment','किस्त','हप्ता'],instp:['Instalments due this month','इस महीने की बाकी किस्तें','या महिन्यातील बाकी हप्ते'],time:['Change time','समय बदलें','कालावधी बदला'],
+fb:['Give feedback','अपनी राय दें','तुमचे मत द्या'],fq:['How was it to use?','इस्तेमाल करना कैसा लगा?','वापरायला कसे वाटले?'],f0:['Easy','आसान','सोपे'],f1:['Okay','ठीक-ठाक','ठीक'],f2:['Difficult','मुश्किल','अवघड'],fw:['What should we change?','क्या बदलना चाहिए?','काय बदलायला हवे?'],fc:['Copy feedback','राय कॉपी करें','मत कॉपी करा'],fn:['It will be copied so you can paste it in the WhatsApp group.','यह कॉपी हो जाएगी, फिर WhatsApp ग्रुप में पेस्ट करें।','हे कॉपी होईल, मग WhatsApp ग्रुपमध्ये पेस्ट करा.'],
+leave:['Member leaving','सदस्य छोड़ रहा है','सदस्य सोडत आहे'],left:['Left the group','ग्रुप छोड़ दिया','ग्रुप सोडला'],lowe:['{a} must be returned first','पहले {a} लौटाना होगा','आधी {a} परत करावे लागतील'],lloss:['Share of money not returned','न लौटे पैसे का हिस्सा','परत न आलेल्या पैशांचा वाटा'],lget:['Will get back','वापस मिलेगा','परत मिळेल'],lok:['Pay back and remove','पैसे लौटाकर हटाएँ','पैसे परत देऊन काढा'],hl:['Paid back to {n} on leaving','{n} को छोड़ने पर लौटाया','{n} यांना सोडताना परत दिले'],
+rules:['Group rules','ग्रुप के नियम','ग्रुपचे नियम'],rdraft:['Draft for our group to discuss and agree','यह मसौदा है, ग्रुप मिलकर तय करेगा','हा मसुदा आहे, ग्रुप मिळून ठरवेल'],
+send:['Send request','माँग भेजें','मागणी पाठवा'],save:['Save','सेव करें','सेव्ह करा'],close:['Close','बंद करें','बंद करा'],
+mark:['Mark paid','जमा करें','जमा करा'],paid:['Paid','जमा','जमा'],undo:['Undo','वापस लें','पूर्ववत करा'],
+prev:['Previous month','पिछला महीना','मागील महिना'],next:['Next month','अगला महीना','पुढील महिना'],
+monthly:['per month','हर महीने','दरमहा'],tin:['Paid in','जमा किया','जमा केले'],tout:['Received','मिला','मिळाले'],tow:['To return','लौटाना बाकी','परत बाकी'],
+addm:['Add member','सदस्य जोड़ें','सदस्य जोडा'],adde:['Add another name','एक और नाम जोड़ें','आणखी एक नाव जोडा'],name:['Name','नाम','नाव'],mamt:['Monthly amount (₹)','हर महीने की रकम (₹)','दरमहा रक्कम (₹)'],edit:['Change','बदलें','बदला'],stop:['Stop this name','यह नाम बंद करें','हे नाव बंद करा'],
+all:['All','सब','सर्व'],in:['Money in','पैसा आया','पैसे आले'],out:['Money out','पैसा गया','पैसे गेले'],
+hp:['{n} paid','{n} ने जमा किया','{n} यांनी जमा केले'],hg:['Given to {n}','{n} को दिया','{n} यांना दिले'],hr:['{n} returned','{n} ने लौटाया','{n} यांनी परत केले'],
+saved:['Saved','सेव हो गया','सेव्ह झाले'],copied:['Copied. Paste it in WhatsApp.','कॉपी हो गया। WhatsApp में पेस्ट करें।','कॉपी झाले. WhatsApp मध्ये पेस्ट करा.'],
+low:['Not enough money in the fund','फंड में इतना पैसा नहीं है','फंडात पुरेसे पैसे नाहीत'],okapp:['Approved','मंज़ूर हो गया','मंजूर झाले'],
+reset:['Restart demo','डेमो फिर से शुरू करें','डेमो पुन्हा सुरू करा'],copyt:['Copy this message','यह मैसेज कॉपी करें','हा मेसेज कॉपी करा'],
+m_rem:['BFF payment reminder for {m}\nPending:','BFF: {m} के पैसे का रिमाइंडर\nबाकी:','BFF: {m} च्या पैशांची आठवण\nबाकी:'],
+m_req:['{n} needs {a}\nFor: {w}\nPlease open the app and vote Yes or No.','{n} को {a} चाहिए\nकाम: {w}\nकृपया ऐप खोलकर हाँ या नहीं में वोट दें।','{n} यांना {a} हवे आहेत\nकारण: {w}\nकृपया ॲप उघडून हो किंवा नाही मत द्या.']
+};
+const RULES=[
+[['Members only','सिर्फ़ सदस्यों के लिए','फक्त सदस्यांसाठी'],['This is a private fund for our church group. Only members can pay in, ask for money or vote.','यह हमारे चर्च ग्रुप का निजी फंड है। सिर्फ़ सदस्य पैसा जमा कर सकते हैं, माँग सकते हैं और वोट दे सकते हैं।','हा आपल्या चर्च ग्रुपचा खाजगी फंड आहे. फक्त सदस्य पैसे जमा करू शकतात, मागू शकतात आणि मत देऊ शकतात.']],
+[['Monthly payment','हर महीने की जमा रकम','दरमहा रक्कम'],['Each member chooses their own monthly amount, and can pay under more than one name.','हर सदस्य अपनी रकम खुद चुनता है, और एक से ज़्यादा नाम से जमा कर सकता है।','प्रत्येक सदस्य आपली रक्कम स्वतः ठरवतो, आणि एकापेक्षा जास्त नावांनी जमा करू शकतो.']],
+[['Voting','वोटिंग','मतदान'],['One person has one vote, even with several names. More than half of the other members must say yes. You cannot vote on your own request.','एक व्यक्ति का एक ही वोट, चाहे नाम कई हों। बाकी सदस्यों में से आधे से ज़्यादा की हाँ चाहिए। अपनी माँग पर खुद वोट नहीं दे सकते।','एका व्यक्तीला एकच मत, नावे कितीही असली तरी. इतर सदस्यांपैकी निम्म्याहून जास्त जणांचा होकार हवा. स्वतःच्या मागणीवर मत देता येत नाही.']],
+[['Returning money','पैसा लौटाना','पैसे परत करणे'],['Return it in 3, 6 or 10 months, starting the month after you receive it. There is no interest and no commission. The usual monthly payment continues.','3, 6 या 10 महीने में लौटाएँ, पैसा मिलने के अगले महीने से। न ब्याज, न कमीशन। हर महीने की जमा रकम चलती रहेगी।','3, 6 किंवा 10 महिन्यांत परत करा, पैसे मिळाल्याच्या पुढील महिन्यापासून. व्याज नाही, कमिशन नाही. नेहमीची मासिक रक्कम चालू राहील.']],
+[['If someone cannot return it','अगर कोई लौटा न पाए','कोणी परत करू शकत नसेल तर'],['Tell the group early. The admin can give more time. "No return needed" is used only after the group agrees, and everyone shares that loss.','ग्रुप को जल्दी बताएँ। एडमिन ज़्यादा समय दे सकता है। "लौटाना ज़रूरी नहीं" सिर्फ़ ग्रुप की सहमति से होगा, और वह नुकसान सब में बँटेगा।','ग्रुपला लवकर सांगा. ॲडमिन जास्त वेळ देऊ शकतो. "परत करण्याची गरज नाही" हे फक्त ग्रुपच्या संमतीनेच होईल, आणि ते नुकसान सर्वांमध्ये वाटले जाईल.']],
+[['Leaving the group','ग्रुप छोड़ना','ग्रुप सोडणे'],['First return what you owe. Then you get back what you paid in, less your share of any loss, with no profit. If the fund is low, you wait until enough money comes in.','पहले बाकी पैसा लौटाएँ। फिर आपका जमा पैसा वापस मिलेगा, नुकसान का हिस्सा काटकर, बिना मुनाफ़े के। फंड में पैसा कम हो तो आने तक रुकना होगा।','आधी बाकी पैसे परत करा. मग तुम्ही जमा केलेले पैसे परत मिळतील, नुकसानीचा वाटा वजा करून, नफ्याशिवाय. फंडात पैसे कमी असतील तर येईपर्यंत थांबावे लागेल.']],
+[['Privacy','निजी बात','खाजगी माहिती'],['Do not share anyone\'s request, reason or payments outside the group.','किसी की माँग, वजह या पैसों की बात ग्रुप के बाहर न बताएँ।','कोणाचीही मागणी, कारण किंवा पैशांची माहिती ग्रुपबाहेर सांगू नका.']],
+[['Handling money','पैसे का लेन-देन','पैशांचा व्यवहार'],['The app only keeps records and never holds money. The admin records every payment so all members can check it.','ऐप सिर्फ़ हिसाब रखता है, पैसा नहीं। एडमिन हर लेन-देन लिखेगा ताकि सब सदस्य देख सकें।','ॲप फक्त हिशोब ठेवते, पैसे नाही. ॲडमिन प्रत्येक व्यवहार नोंदवेल, म्हणजे सर्व सदस्य तपासू शकतील.']],
+[['Before we start','शुरू करने से पहले','सुरू करण्यापूर्वी'],['No real money is collected during testing. We start only after checking the legal requirements with a CA or lawyer.','टेस्टिंग के दौरान असली पैसा जमा नहीं होगा। CA या वकील से कानूनी नियम जाँचने के बाद ही शुरू करेंगे।','चाचणीदरम्यान खरे पैसे जमा केले जाणार नाहीत. CA किंवा वकिलाकडून कायदेशीर नियम तपासल्यावरच सुरू करू.']]];
+const LN=['English','हिंदी','मराठी'],LS=['EN','हिं','मरा'],LC=['en-IN','hi-IN-u-nu-latn','mr-IN-u-nu-latn'],HL=['en','hi','mr'];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='our-bc-demo-1',pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date()),nowM=()=>today().slice(0,7);
+const addM=(m,k)=>{const[y,n]=m.split('-').map(Number);return iso(new Date(y,n-1+k,1)).slice(0,7)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function seed(){
+ const m=nowM(),st=addM(m,-3),D=new Date().getDate(),names=['Anita','Joseph','Mary','Sunil','Priya','David'];
+ const members=names.map((name,i)=>({id:'m'+i,name}));
+ const entries=[[0,'Anita',1000],[1,'Joseph',1000],[1,'Ruth',1000],[1,'Samuel',1000],[1,'Esther',1000],[1,'Daniel',1000],[2,'Mary',500],[3,'Sunil',300],[4,'Priya',700],[5,'David',500]].map((x,i)=>({id:'e'+i,m:'m'+x[0],label:x[1],amount:x[2],from:st,on:true}));
+ const pays=[];
+ for(let k=-3;k<=0;k++)entries.forEach(e=>{if(k===0&&['m2','m3','m5'].includes(e.m))return;const mm=addM(m,k);pays.push({id:'p'+k+e.id,e:e.id,month:mm,amount:e.amount,date:mm+'-'+pad(k?5:Math.min(5,D))})});
+ const lm=addM(m,-1);
+ return{members,entries,pays,reqs:[
+  {id:'r1',m:'m3',amount:6000,why:'Hospital bill',date:lm+'-10',votes:{m0:1,m1:1,m2:1},st:'given',given:lm+'-12',n:3},
+  {id:'r2',m:'m2',amount:12000,why:'School fees',date:m+'-'+pad(Math.min(8,D)),votes:{m0:1,m1:1},st:'open',n:6},
+  {id:'r3',m:'m5',amount:5000,why:'घराचे छप्पर दुरुस्ती',date:m+'-'+pad(Math.min(9,D)),votes:{m0:1,m4:0},st:'open',n:10}],
+  reps:[{id:'b1',r:'r1',amount:1000,date:m+'-'+pad(Math.min(6,D))}]}
+}
+let S=null,lang=null,user=null,tab='home',month=nowM(),filt='all',dlg=null,prevS=null,tt;
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.S){S=o.S;lang=o.lang;user=o.user}}catch(e){}
+S=S||seed();
+const outs=()=>S.outs||[],act=()=>S.members.filter(m=>!m.left);
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,lang,user}))}catch(e){}};
+const raw=(k,v={})=>T[k][lang||0].replace(/\{(\w+)\}/g,(_,x)=>v[x]),t=(k,v)=>esc(raw(k,v));
+const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+const dt=d=>new Date(d+'T00:00').toLocaleDateString(LC[lang||0],{day:'numeric',month:'short',year:'numeric'}),mt=m=>new Date(m+'-01T00:00').toLocaleDateString(LC[lang||0],{month:'long',year:'numeric'});
+const sum=(a,f=x=>x.amount)=>a.reduce((s,x)=>s+f(x),0),M=id=>S.members.find(x=>x.id===id),E=id=>S.entries.find(x=>x.id===id),R=id=>S.reqs.find(x=>x.id===id);
+const bal=()=>sum(S.pays)+sum(S.reps)-sum(S.reqs.filter(r=>r.st==='given'))-sum(outs()),held=()=>sum(S.reqs.filter(r=>r.st==='approved')),avail=()=>bal()-held();
+const others=()=>act().length-1,needN=()=>Math.floor(others()/2)+1,cnt=(r,v)=>Object.values(r.votes).filter(x=>x===v).length;
+const owe=r=>r.st!=='given'||r.gift?0:Math.max(0,r.amount-sum(S.reps.filter(b=>b.r===r.id)));
+const nOf=r=>r.n||6,emi=r=>Math.ceil(r.amount/nOf(r));
+// First instalment falls in the month after the money is given; missed ones carry over.
+const mgap=(a,b)=>{const[x,y]=a.split('-').map(Number),[p,q]=b.split('-').map(Number);return(p-x)*12+q-y};
+const idue=r=>{const o=owe(r);return o?Math.max(0,Math.min(r.amount,emi(r)*mgap(r.given,nowM()))-(r.amount-o)):0};
+// Leaving: money paid in, less a proportional share of money marked "no return needed".
+const exitCalc=m=>{const ids=S.entries.filter(e=>e.m===m).map(e=>e.id),paid=sum(S.pays.filter(p=>ids.includes(p.e))),all=sum(S.pays),lost=sum(S.reqs.filter(q=>q.st==='given'&&q.gift),q=>q.amount-sum(S.reps.filter(b=>b.r===q.id))),loss=all?Math.round(lost*paid/all):0;return{paid,loss,get:Math.max(0,paid-loss),owe:sum(S.reqs.filter(q=>q.m===m),owe)}};
+const dues=()=>S.reqs.filter(r=>idue(r)>0);
+const listed=m=>S.entries.filter(e=>(e.on&&e.from<=m)||S.pays.some(p=>p.e===e.id&&p.month===m)),paidE=(e,m)=>S.pays.find(p=>p.e===e.id&&p.month===m);
+const full=e=>e.label===M(e.m).name?e.label:e.label+' ('+M(e.m).name+')';
+const pending=()=>listed(nowM()).filter(e=>!paidE(e,nowM()));
+function settle(){S.reqs.filter(r=>r.st==='open').sort((a,b)=>a.date<b.date?-1:1).forEach(r=>{if(cnt(r,1)>=needN()){if(r.amount<=avail())r.st='approved'}else if(cnt(r,0)>others()-needN())r.st='rejected'})}
+function change(fn){const before=JSON.stringify(S);fn();if(bal()<0){S=JSON.parse(before);toast(raw('low'));return false}settle();prevS=before;store();render();toast(raw('saved'),true);return true}
+function toast(msg,undo){const x=$('#toast');x.firstElementChild.textContent=msg;x.lastElementChild.textContent=raw('undo');x.lastElementChild.hidden=!undo;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,5000)}
+const langs=()=>`<div class="langs" role="group" aria-label="Language">${LS.map((x,i)=>`<button type="button" data-a="lang" data-v="${i}" aria-label="${LN[i]}" aria-pressed="${lang===i}">${x}</button>`).join('')}</div>`;
+function reqCard(r){
+ const y=cnt(r,1),n=needN(),mine=r.m===user,adm=user==='admin',wait=r.st==='open'&&y>=n,o=owe(r),k=wait?'s_wait':'s_'+r.st;
+ const who=v=>Object.entries(r.votes).filter(x=>x[1]===v).map(x=>M(x[0])?.name).filter(Boolean).join(', ');
+ let h=`<article class="req"><div class="row sp"><h3>${esc(M(r.m).name)}</h3><span class="tag ${r.st==='rejected'?'no':r.st==='approved'||r.st==='given'?'yes':''}">${t(k)}</span></div><div class="big">${rs(r.amount)}</div><p>${esc(r.why)}<br><span class="mute">${dt(r.date)}</span></p>${r.gift?'':`<p>${t('plan',{a:rs(emi(r)),n:nOf(r)})}</p>`}`;
+ if(r.st==='open')h+=`<div><div class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<y?'on':''}"></i>`).join('')}</div><p class="tag">${t('votes',{y,n})}</p></div>`;
+ if(r.st!=='cancel')h+=`<p class="note" style="padding:0">${who(1)?`<span class="yes tag">${t('yes')}:</span> ${esc(who(1))}`:''}${who(0)?`${who(1)?'<br>':''}<span class="no tag">${t('no')}:</span> ${esc(who(0))}`:''}</p>`;
+ if(r.st==='open'){
+  if(!adm&&!mine)h+=`<div class="vote"><button type="button" data-a="vote" data-id="${esc(r.id)}" data-v="1" aria-pressed="${r.votes[user]===1}">${t('yes')}</button><button type="button" data-a="vote" data-id="${esc(r.id)}" data-v="0" aria-pressed="${r.votes[user]===0}">${t('no')}</button></div>`;
+  else h+=`<p class="mute">${t(adm?'admv':'ownreq')}</p>`;
+  if(adm||mine)h+=`<div class="row"><button type="button" class="pri" data-a="share" data-id="${esc(r.id)}">${t('share')}</button><button type="button" class="txt" data-a="cancel" data-id="${esc(r.id)}">${t('cancel')}</button></div>`;
+ }
+ if(r.st==='approved'&&adm)h+=`<div class="row"><button type="button" class="pri" data-a="give" data-id="${esc(r.id)}">${t('give')}</button><button type="button" class="txt" data-a="cancel" data-id="${esc(r.id)}">${t('cancel')}</button></div>`;
+ if(r.st==='given'){h+=`<p class="tag">${r.gift?t('gifted'):o?t('owe',{a:rs(o)}):t('done')}</p>${idue(r)?`<p class="tag no">${t('idue',{a:rs(idue(r))})}</p>`:''}`;if(adm&&o)h+=`<div class="row"><button type="button" class="pri" data-a="form" data-k="rep" data-id="${esc(r.id)}">${t('rep')}</button><button type="button" data-a="form" data-k="plan" data-id="${esc(r.id)}">${t('time')}</button><button type="button" class="txt" data-a="gift" data-id="${esc(r.id)}">${t('gift')}</button></div>`}
+ return h+'</article>'}
+const V={
+rules(){return`<div class="wrap"><section><h2>${t('rules')}</h2><p class="mute">${t('rdraft')}</p>${RULES.map(x=>`<div class="item"><h3>${esc(x[0][lang])}</h3><p>${esc(x[1][lang])}</p></div>`).join('')}</section></div>`},
+home(){
+ const L=listed(nowM()),got=sum(S.pays.filter(p=>p.month===nowM())),tot=sum(L,e=>paidE(e,nowM())?.amount??e.amount),me=M(user),P=pending(),mineP=P.filter(e=>e.m===user);
+ const op=S.reqs.filter(r=>r.st==='open'||(user==='admin'&&r.st==='approved'));
+ return`<div class="hero"><div class="wrap"><p>${t('fund')}</p><div class="big">${rs(bal())}</div><div class="bar"><i style="width:${tot?Math.min(100,got/tot*100):0}%"></i></div><p>${t('col',{a:rs(got),b:rs(tot)})}</p>${held()?`<p>${t('held',{a:rs(held())})}</p>`:''}</div></div>
+ <div class="wrap">${me?`<section><h2>${t('hello',{n:me.name})}</h2><p class="${mineP.length?'no':'yes'} tag" style="margin:6px 0 14px">${mineP.length?t('due',{a:rs(sum(mineP))}):t('paidall')}</p>${dues().filter(r=>r.m===user).map(r=>`<p class="no tag" style="margin:-8px 0 14px">${t('idue',{a:rs(idue(r))})}</p>`).join('')}<button type="button" class="pri wide" data-a="form" data-k="need">${t('need')}</button></section>`:''}
+ <section><h2>${t('open')}</h2>${op.map(reqCard).join('')||`<p class="mute">${t('noreq')}</p>`}</section>
+ <section><h2>${t('pend')}</h2>${P.map(e=>`<div class="item row sp"><span>${esc(full(e))}</span><b>${rs(e.amount)}</b></div>`).join('')||`<p class="yes tag">${t('none')}</p>`}${dues().length?`<h3 style="margin-top:20px">${t('instp')}</h3>${dues().map(r=>`<div class="item row sp"><span>${esc(M(r.m).name)}</span><b>${rs(idue(r))}</b></div>`).join('')}`:''}${(P.length||dues().length)&&!me?`<p style="padding-top:14px"><button type="button" class="wide" data-a="rem">${t('rem')}</button></p>`:''}</section></div>`},
+pay(){
+ const st=S.entries.map(e=>e.from).sort()[0];
+ return`<div class="wrap"><section><div class="row sp" style="flex-wrap:nowrap"><button type="button" data-a="mon" data-v="-1" aria-label="${t('prev')}" ${month<=st?'disabled style="opacity:.3"':''}>‹</button><h2 style="text-align:center">${esc(mt(month))}</h2><button type="button" data-a="mon" data-v="1" aria-label="${t('next')}" ${month>=nowM()?'disabled style="opacity:.3"':''}>›</button></div>
+ ${listed(month).map(e=>{const p=paidE(e,month);return`<div class="item row sp" style="flex-wrap:nowrap"><span>${esc(full(e))}<br><b>${rs(p?p.amount:e.amount)}</b></span>${p?`<span class="row" style="flex:none;gap:2px"><b class="yes">${t('paid')}</b><button type="button" class="txt" data-a="unpay" data-id="${esc(p.id)}">${t('undo')}</button></span>`:`<button type="button" class="pri" style="flex:none" data-a="form" data-k="pay" data-id="${esc(e.id)}">${t('mark')}</button>`}</div>`}).join('')}</section></div>`},
+reqs(){
+ const a=S.reqs.filter(r=>r.st==='open'||r.st==='approved'),b=S.reqs.filter(r=>!a.includes(r)).sort((x,y)=>x.date<y.date?1:-1);
+ return`<div class="wrap"><section><h2>${t('reqs')}</h2><p class="mute" style="margin:6px 0 12px">${t('rule',{n:needN(),o:others()})}</p>${user!=='admin'?`<button type="button" class="pri wide" data-a="form" data-k="need">${t('need')}</button>`:''}${a.map(reqCard).join('')||`<p class="mute">${t('noreq')}</p>`}</section>${b.length?`<section><h2>${t('older')}</h2>${b.map(reqCard).join('')}</section>`:''}</div>`},
+mem(){
+ const adm=user==='admin';
+ return`<div class="wrap"><section><div class="row sp"><h2>${t('mem')}</h2>${adm?`<button type="button" class="pri" data-a="form" data-k="addm">${t('addm')}</button>`:''}</div>${S.members.map(m=>{const es=S.entries.filter(e=>e.m===m.id&&e.on),ids=S.entries.filter(e=>e.m===m.id).map(e=>e.id),rq=S.reqs.filter(r=>r.m===m.id&&r.st==='given'),g=[['tin',sum(S.pays.filter(p=>ids.includes(p.e)))],['tout',sum(rq)+sum(outs().filter(o=>o.m===m.id))],['tow',sum(rq,owe)]];
+ return`<div class="item"><div class="row sp"><h3>${esc(m.name)}</h3><span>${m.left?t('left'):`<b>${rs(sum(es))}</b> ${t('monthly')}`}</span></div><div class="nums">${g.map(x=>`<div><b>${rs(x[1])}</b><span class="mute">${t(x[0])}</span></div>`).join('')}</div>${es.length>1||adm?es.map(e=>`<div class="row sp" style="margin-top:6px"><span>${esc(e.label)} · ${rs(e.amount)}</span>${adm?`<button type="button" class="txt" data-a="form" data-k="edit" data-id="${esc(e.id)}">${t('edit')}</button>`:''}</div>`).join(''):''}${adm&&!m.left?`<div class="row" style="margin-top:8px"><button type="button" data-a="form" data-k="adde" data-id="${esc(m.id)}">${t('adde')}</button><button type="button" class="txt" data-a="form" data-k="leave" data-id="${esc(m.id)}">${t('leave')}</button></div>`:''}</div>`}).join('')}</section></div>`},
+hist(){
+ const g={};S.pays.forEach(p=>{const m=E(p.e).m,k=p.date+m;(g[k]=g[k]||{d:p.date,k:'hp',m,a:0}).a+=p.amount});
+ let L=[...Object.values(g),...S.reps.map(b=>({d:b.date,k:'hr',m:R(b.r).m,a:b.amount})),...S.reqs.filter(r=>r.st==='given').map(r=>({d:r.given,k:'hg',m:r.m,a:-r.amount})),...outs().map(o=>({d:o.date,k:'hl',m:o.m,a:-o.amount}))].sort((x,y)=>x.d<y.d?1:-1);
+ if(filt!=='all')L=L.filter(x=>filt==='in'?x.a>0:x.a<0);
+ return`<div class="wrap"><section><h2>${t('hist')}</h2><div class="row" style="margin:12px 0">${['all','in','out'].map(f=>`<button type="button" data-a="filt" data-v="${f}" aria-pressed="${filt===f}" class="${filt===f?'pri':''}">${t(f)}</button>`).join('')}</div>${L.map(x=>`<div class="item row sp" style="flex-wrap:nowrap"><span>${t(x.k,{n:M(x.m).name})}<br><span class="mute">${dt(x.d)}</span></span><b class="${x.a>0?'yes':'no'}" style="flex:none">${x.a>0?'+':'−'}${rs(Math.abs(x.a))}</b></div>`).join('')}</section></div>`}
+};
+function render(){
+ const A=$('#app');document.documentElement.lang=HL[lang||0];
+ if(lang===null){A.innerHTML=`<div class="start"><div class="wrap"><h1>BFF<br><span style="font-size:26px">Best Fellowship Fund</span></h1><p>Choose your language / भाषा चुनें / भाषा निवडा</p>${LN.map((x,i)=>`<button type="button" data-a="lang" data-v="${i}">${x}</button>`).join('')}</div></div>`;return}
+ if(user!=='admin'&&(!M(user)||M(user).left)){A.innerHTML=`<div class="start"><div class="wrap"><button type="button" class="txt" data-a="nolang">${t('back')}</button><h1>${t('who')}</h1><div class="two">${act().map(m=>`<button type="button" data-a="enter" data-id="${esc(m.id)}">${esc(m.name)}</button>`).join('')}</div><button type="button" class="pri" data-a="enter" data-id="admin">${t('admin')}</button><p>${t('demo')}</p></div></div>`;return}
+ const tabs=user==='admin'?['home','pay','reqs','mem','hist']:['home','reqs','mem','hist'];if(tab!=='rules'&&!tabs.includes(tab))tab='home';
+ A.innerHTML=`<header class="top"><div class="wrap"><b>BFF<span style="display:block;font:400 13px/1.3 Mukta,sans-serif">${t('app')}</span></b>${langs()}</div></header><main>${V[tab]()}<div class="wrap"><section class="row sp"><span class="mute">${user==='admin'?t('admin'):esc(M(user).name)}</span><span><button type="button" class="txt" data-a="out">${t('change')}</button><button type="button" class="txt" data-a="reset">${t('reset')}</button></span></section>${tab==='rules'?'':`<button type="button" class="wide" data-a="tab" data-v="rules" style="margin-bottom:10px">${t('rules')}</button>`}<button type="button" class="pri wide" data-a="form" data-k="fb">${t('fb')}</button><p class="mute note">${t('demo')}</p></div></main><nav><div class="wrap">${tabs.map(x=>`<button type="button" data-a="tab" data-v="${x}" ${x===tab?'aria-current="page"':''}>${t(x)}</button>`).join('')}</div></nav>`}
+function form(k,id,vals){
+ const f=(i,l,v='',a='')=>`<label for="${i}">${t(l)}<input id="${i}" name="${i}" required value="${esc(v)}" ${a}></label>`,num=(l,v,max)=>f('amount',l,v,`type="number" inputmode="numeric" min="1" step="1" ${max?`max="${max}"`:''}`),nm=v=>f('who','name',v,'maxlength="40" autocomplete="off"');
+ const sel=(v,o)=>`<label for="n">${t('term')}<select id="n" name="n">${o.map(x=>`<option value="${x}" ${x===v?'selected':''}>${t('mo',{n:x})}</option>`).join('')}</select></label><p id="per" class="tag"></p>`;
+ let h='',title='',btn='save';
+ if(k==='need'){title=raw('need');h=num('amt','',Math.max(1,avail()))+`<p class="mute">${t('max',{a:rs(Math.max(0,avail()))})}</p>`+f('why','why','','maxlength="120" autocomplete="off"')+sel(6,[3,6,10]);btn='send'}
+ if(k==='pay'){const e=E(id);title=full(e);h=num('amt',e.amount);btn='mark'}
+ if(k==='rep'){const r=R(id);title=M(r.m).name;h=`<p>${t('owe',{a:rs(owe(r))})}</p>`+num('amt',idue(r)||'',owe(r))}
+ if(k==='plan'){const r=R(id);title=M(r.m).name;h=sel(nOf(r),[...new Set([3,6,10,12,18,24,nOf(r)])].sort((a,b)=>a-b))}
+ if(k==='addm'){title=raw('addm');h=nm()+num('mamt','')}
+ if(k==='adde'){title=M(id).name;h=nm()+num('mamt','')}
+ if(k==='edit'){const e=E(id);title=e.label;h=nm(e.label)+num('mamt',e.amount)+`<button type="button" class="txt no" data-a="stop" data-id="${esc(id)}">${t('stop')}</button>`}
+ if(k==='fb'){title=raw('fb');h=`<label for="rate">${t('fq')}<select id="rate" name="rate">${[0,1,2].map(i=>`<option value="${i}">${t('f'+i)}</option>`).join('')}</select></label>`+f('why','fw','','maxlength="300" autocomplete="off"')+`<p class="mute">${t('fn')}</p>`;btn='fc'}
+ if(k==='leave'){const x=exitCalc(id),line=(l,v)=>`<div class="row sp"><span>${t(l)}</span><b>${v}</b></div>`;title=M(id).name;h=line('tin',rs(x.paid))+line('lloss','−'+rs(x.loss))+line('lget',rs(x.get))+(x.owe?`<p class="no tag">${t('lowe',{a:rs(x.owe)})}</p>`:'');btn=x.owe?'':'lok'}
+ dlg={k,id};const d=$('#dlg');d.innerHTML=`<form><h2>${esc(title)}</h2>${h}${btn?`<button class="pri">${t(btn)}</button>`:''}<button type="button" data-a="close">${t('close')}</button></form>`;
+ if(vals)for(const n in vals){const x=d.querySelector('#'+n);if(x)x.value=vals[n]}
+ per();if(!d.open)d.showModal()}
+function per(){const p=$('#per');if(!p||!dlg)return;const a=dlg.k==='plan'?R(dlg.id).amount:+$('#amount').value;p.textContent=a>0?raw('per',{a:rs(Math.ceil(a/+$('#n').value))}):''}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast(raw('copied'))}catch(e){dlg=null;const d=$('#dlg');d.innerHTML=`<form><h2>${t('copyt')}</h2><p style="white-space:pre-wrap;user-select:text">${esc(s)}</p><button type="button" data-a="close">${t('close')}</button></form>`;if(!d.open)d.showModal()}}
+const A={
+lang(b){lang=+b.dataset.v;store();render()},nolang(){lang=null;store();render()},
+enter(b){user=b.dataset.id;tab='home';store();render();scrollTo(0,0)},out(){user=null;store();render();scrollTo(0,0)},
+reset(){const o=JSON.stringify(S);S=seed();prevS=o;store();render();toast(raw('saved'),true)},
+tab(b){tab=b.dataset.v;month=nowM();render();scrollTo(0,0)},mon(b){month=addM(month,+b.dataset.v);render()},filt(b){filt=b.dataset.v;render()},
+undo(){if(prevS){S=JSON.parse(prevS);prevS=null;store();render()}$('#toast').hidden=true},
+close(){$('#dlg').close()},form(b){form(b.dataset.k,b.dataset.id)},
+vote(b){const r=R(b.dataset.id),v=+b.dataset.v;change(()=>{if(r.votes[user]===v)delete r.votes[user];else r.votes[user]=v});if(R(b.dataset.id).st==='approved')toast(raw('okapp'),true)},
+cancel(b){change(()=>{R(b.dataset.id).st='cancel'})},give(b){change(()=>{const r=R(b.dataset.id);r.st='given';r.given=today()})},gift(b){change(()=>{R(b.dataset.id).gift=true})},
+unpay(b){change(()=>{S.pays=S.pays.filter(p=>p.id!==b.dataset.id)})},
+stop(b){$('#dlg').close();change(()=>{E(b.dataset.id).on=false})},
+rem(){copy(raw('m_rem',{m:mt(nowM())})+'\n'+pending().map(e=>'• '+full(e)+': '+rs(e.amount)).concat(dues().map(r=>'• '+M(r.m).name+' ('+raw('inst')+'): '+rs(idue(r)))).join('\n'))},
+share(b){const r=R(b.dataset.id);copy(raw('m_req',{n:M(r.m).name,a:rs(r.amount),w:r.why}))}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b)});
+$('#dlg').addEventListener('input',per);
+$('#dlg').addEventListener('close',()=>{dlg=null});
+$('#dlg').addEventListener('submit',e=>{e.preventDefault();if(!dlg)return;const v=Object.fromEntries(new FormData(e.target)),a=Math.round(+v.amount),{k,id}=dlg,w=(v.who||'').trim(),y=(v.why||'').trim();
+ if(('amount'in v&&!(a>0))||('who'in v&&!w)||('why'in v&&!y))return;$('#dlg').close();
+ if(k==='fb'){copy('BFF feedback\n'+raw('fq')+' '+raw('f'+v.rate)+'\n'+raw('fw')+' '+y);return}
+ if(k==='leave'){const x=exitCalc(id);if(x.owe)return;if(x.get>avail()){toast(raw('low'));return}}
+ change(()=>{if(k==='need')S.reqs.push({id:uid(),m:user,amount:a,why:y,date:today(),votes:{},st:'open',n:+v.n});
+
+ if(k==='leave'){const x=exitCalc(id);S.outs=[...outs(),{id:uid(),m:id,amount:x.get,date:today()}];M(id).left=true;S.entries.forEach(e=>{if(e.m===id)e.on=false});S.reqs.forEach(q=>{if(q.st==='open'||q.st==='approved'){if(q.m===id)q.st='cancel';else if(q.st==='open')delete q.votes[id]}})}
+ if(k==='plan')R(id).n=+v.n;
+ if(k==='pay')S.pays.push({id:uid(),e:id,month,amount:a,date:today()});
+ if(k==='rep')S.reps.push({id:uid(),r:id,amount:a,date:today()});
+ if(k==='addm'){const m=uid();S.members.push({id:m,name:w});S.entries.push({id:uid(),m,label:w,amount:a,from:nowM(),on:true})}
+ if(k==='adde')S.entries.push({id:uid(),m:id,label:w,amount:a,from:nowM(),on:true});
+ if(k==='edit'){const x=E(id),m=M(x.m);if(x.label===m.name)m.name=w;x.label=w;x.amount=a}})});
+const boot=d=>{if(d&&d.tab){tab=d.tab;month=d.month;filt=d.filt}render();if(d&&d.dlg&&user)try{form(d.dlg.k,d.dlg.id,d.vals)}catch(e){}};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,month,filt,dlg,vals:dlg?Object.fromEntries(new FormData($('#dlg form'))):null}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
